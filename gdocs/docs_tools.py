@@ -109,7 +109,8 @@ async def get_doc_content(
     # Step 2: Get file metadata from Drive
     file_metadata = await asyncio.to_thread(
         drive_service.files().get(
-            fileId=document_id, fields="id, name, mimeType, webViewLink"
+            fileId=document_id, fields="id, name, mimeType, webViewLink",
+            supportsAllDrives=True
         ).execute
     )
     mime_type = file_metadata.get("mimeType", "")
@@ -1078,8 +1079,9 @@ async def export_doc_to_pdf(
     try:
         file_metadata = await asyncio.to_thread(
             service.files().get(
-                fileId=document_id, 
-                fields="id, name, mimeType, webViewLink"
+                fileId=document_id,
+                fields="id, name, mimeType, webViewLink",
+                supportsAllDrives=True
             ).execute
         )
     except Exception as e:
